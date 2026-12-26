@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+    <main class="flex min-h-screen flex-col items-center justify-start gap-6 px-4 pt-10 sm:pt-16">
+        <header>
+            <h1 class="text-center text-3xl font-bold">Todo App</h1>
+        </header>
+
+        <section aria-label="Add a todo"
+            class="flex w-full max-w-3xl flex-col items-center justify-center gap-4 rounded-xl bg-white p-6 text-center shadow-md sm:flex-row">
+            <form class="flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
+                <label for="todoInput" class="sr-only">Todo description</label>
+                <input type="text" id="todoInput" name="todo" placeholder="Enter a new todo"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm sm:w-auto">
+
+                <label for="dueDateInput" class="sr-only">Due date</label>
+                <input type="date" id="dueDateInput" name="dueDate" placeholder="Select due date"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm sm:w-auto">
+
+                <label for="priority" class="sr-only">Priority</label>
+                <select id="priority" name="priority"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm sm:w-auto">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="submit" id="addTodoButton"
+                    class="w-full rounded-lg bg-sky-600 px-5 py-2.5 text-white hover:bg-sky-700 sm:w-auto">Add Todo</button>
+            </form>
+        </section>
+
+        <nav aria-label="Todo status filter" class="flex w-full flex-col items-center gap-2 sm:w-auto">
+            <label for="statusFilter" class="sr-only">Filter todos by status</label>
+            <select id="statusFilter" name="status"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm sm:w-auto">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+            </select>
+        </nav>
+
+        <section aria-labelledby="todo-list-heading" class="flex w-full max-w-3xl flex-col">
+            <h2 id="todo-list-heading" class="sr-only">Todos</h2>
+            <ul id="todoList" class="flex w-full flex-col gap-3" aria-label="Todo list">
+            <li class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+                <input type="checkbox" aria-label="Mark Complete project proposal as completed"
+                    class="h-5 w-5 rounded border-slate-300 text-sky-600">
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Complete project proposal</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-start gap-2 text-xs">
+                        <span class="rounded-full bg-red-100 px-2 py-1 font-medium text-red-700">High priority</span>
+                        <span class="text-slate-500">Due: July 18, 2025</span>
+                    </div>
+                </div>
+                <button type="button"
+                    class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+                <button type="button"
+                    class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 hover:bg-red-100">Delete</button>
+            </li>
+
+            <li class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+                <input type="checkbox" aria-label="Mark Schedule team meeting as completed"
+                    class="h-5 w-5 rounded border-slate-300 text-sky-600">
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Schedule team meeting</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-start gap-2 text-xs">
+                        <span class="rounded-full bg-amber-100 px-2 py-1 font-medium text-amber-700">Medium
+                            priority</span>
+                        <span class="text-slate-500">Due: July 20, 2025</span>
+                    </div>
+                </div>
+                <button type="button"
+                    class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+                <button type="button"
+                    class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 hover:bg-red-100">Delete</button>
+            </li>
+
+            <li class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+                <input type="checkbox" checked aria-label="Mark Buy groceries as active"
+                    class="h-5 w-5 rounded border-slate-300 text-sky-600">
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-slate-400 line-through">Buy groceries</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-start gap-2 text-xs">
+                        <span class="rounded-full bg-green-100 px-2 py-1 font-medium text-green-700">Low priority</span>
+                        <span class="text-slate-500">Due: July 15, 2025</span>
+                    </div>
+                </div>
+                <button type="button"
+                    class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+                <button type="button"
+                    class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 hover:bg-red-100">Delete</button>
+            </li>
+
+            <li class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+                <input type="checkbox" aria-label="Mark Review quarterly report as completed"
+                    class="h-5 w-5 rounded border-slate-300 text-sky-600">
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Review quarterly report</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-start gap-2 text-xs">
+                        <span class="rounded-full bg-red-100 px-2 py-1 font-medium text-red-700">High priority</span>
+                        <span class="text-slate-500">Due: July 22, 2025</span>
+                    </div>
+                </div>
+                <button type="button"
+                    class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+                <button type="button"
+                    class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 hover:bg-red-100">Delete</button>
+            </li>
+
+            <li class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+                <input type="checkbox" aria-label="Mark Call dentist as completed"
+                    class="h-5 w-5 rounded border-slate-300 text-sky-600">
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Call dentist</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-start gap-2 text-xs">
+                        <span class="rounded-full bg-green-100 px-2 py-1 font-medium text-green-700">Low priority</span>
+                        <span class="text-slate-500">Due: July 25, 2025</span>
+                    </div>
+                </div>
+                <button type="button"
+                    class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+                <button type="button"
+                    class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 hover:bg-red-100">Delete</button>
+            </li>
+
+            <li class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+                <input type="checkbox" aria-label="Mark Update portfolio as completed"
+                    class="h-5 w-5 rounded border-slate-300 text-sky-600">
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Update portfolio</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-start gap-2 text-xs">
+                        <span class="rounded-full bg-amber-100 px-2 py-1 font-medium text-amber-700">Medium
+                            priority</span>
+                        <span class="text-slate-500">Due: July 30, 2025</span>
+                    </div>
+                </div>
+                <button type="button"
+                    class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+                <button type="button"
+                    class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 hover:bg-red-100">Delete</button>
+            </li>
+            </ul>
+        </section>
+
+        <footer class="w-full max-w-3xl py-6 text-center text-sm text-slate-500">
+            <p>Keep track of your tasks and stay organized.</p>
+        </footer>
+    </main>
+</body>
+
+</html>
